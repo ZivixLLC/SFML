@@ -33,6 +33,8 @@
 #import <SFML/Window/OSX/SFOpenGLView+mouse_priv.h>
 #import <SFML/Window/OSX/SFSilentResponder.h>
 
+#import <SFML/Window/OSX/SFKeyboardModifiersHelper.h>
+
 #if defined(__APPLE__)
     #if defined(__clang__)
         #pragma clang diagnostic ignored "-Wdeprecated-declarations"
@@ -292,7 +294,12 @@
     [self updateCursorGrabbed];
 
     if (m_requester)
+    {        
         m_requester->windowGainedFocus();
+
+        CGEventFlags modifiers = CGEventSourceFlagsState(kCGEventSourceStateHIDSystemState);
+        handleModifiersChanged(modifiers, *m_requester);
+    }
 
     if (m_fullscreen)
         [self enterFullscreen];
