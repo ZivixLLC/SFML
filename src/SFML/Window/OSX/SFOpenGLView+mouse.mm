@@ -31,6 +31,7 @@
 
 #import <SFML/Window/OSX/SFOpenGLView.h>
 #import <SFML/Window/OSX/SFOpenGLView+mouse_priv.h>
+#import <SFML/Window/OSX/SFKeyboardModifiersHelper.h>
 
 #if defined(__APPLE__)
     #if defined(__clang__)
@@ -143,6 +144,9 @@
     {
         NSPoint loc = [self cursorPositionFromEvent:theEvent];
 
+        NSUInteger modifiers = [theEvent modifierFlags];
+        handleModifiersChanged(modifiers, *m_requester);
+
         if (button != sf::Mouse::ButtonCount)
             m_requester->mouseDownAt(button, static_cast<int>(loc.x), static_cast<int>(loc.y));
     }
@@ -187,6 +191,9 @@
     if (m_requester != 0)
     {
         NSPoint loc = [self cursorPositionFromEvent:theEvent];
+
+        NSUInteger modifiers = [theEvent modifierFlags];
+        handleModifiersChanged(modifiers, *m_requester);
 
         if (button != sf::Mouse::ButtonCount)
             m_requester->mouseUpAt(button, static_cast<int>(loc.x), static_cast<int>(loc.y));
